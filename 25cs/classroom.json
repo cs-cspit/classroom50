@@ -1,0 +1,25 @@
+{
+  "schema": "classroom50/classroom/v1",
+  "name": "25cs",
+  "short_name": "25cs",
+  "term": "",
+  "org": "cs-cspit",
+  "team": {
+    "id": 19190847,
+    "slug": "classroom50-25cs"
+  },
+  "teams": {
+    "teacher": {
+      "id": 19190848,
+      "slug": "classroom50-25cs-teacher"
+    },
+    "hta": {
+      "id": 19190849,
+      "slug": "classroom50-25cs-hta"
+    },
+    "ta": {
+      "id": 19190850,
+      "slug": "classroom50-25cs-ta"
+    }
+  }
+}
