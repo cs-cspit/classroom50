@@ -1,4 +1,14 @@
 {
   "schema": "classroom50/assignments/v1",
-  "assignments": []
+  "assignments": [
+    {
+      "slug": "practical1",
+      "name": "practical1",
+      "mode": "individual",
+      "autograder": "default",
+      "feedback_pr": true,
+      "init_shim": true,
+      "description": "wdf practical 1"
+    }
+  ]
 }
