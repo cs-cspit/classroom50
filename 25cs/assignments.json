@@ -23,6 +23,14 @@
         "offset": "+05:30",
         "source": "auto-detected"
       }
+    },
+    {
+      "slug": "p2",
+      "name": "p2",
+      "mode": "individual",
+      "autograder": "default",
+      "feedback_pr": false,
+      "empty_repo": true
     }
   ]
 }
