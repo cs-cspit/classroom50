@@ -8,7 +8,21 @@
       "autograder": "default",
       "feedback_pr": true,
       "init_shim": true,
-      "description": "wdf practical 1"
+      "description": "wdf practical 1",
+      "due": "2026-09-16T05:26:00Z",
+      "due_meta": {
+        "input": "2026-09-16T10:56:00",
+        "zone": "Asia/Calcutta",
+        "offset": "+05:30",
+        "source": "auto-detected"
+      },
+      "available_from": "2026-09-09T05:26:00Z",
+      "available_from_meta": {
+        "input": "2026-09-09T10:56:00",
+        "zone": "Asia/Calcutta",
+        "offset": "+05:30",
+        "source": "auto-detected"
+      }
     }
   ]
 }
