@@ -1,4 +1,11 @@
 {
   "schema": "classroom50/scores/v1",
-  "assignments": {}
+  "assignments": {
+    "practical1": {
+      "type": "individual",
+      "entries": [],
+      "collected_at": "2026-09-09T05:37:07Z",
+      "detected": []
+    }
+  }
 }
