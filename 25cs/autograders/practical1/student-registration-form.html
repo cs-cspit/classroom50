@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="javascript" type="text/javascript" src="sj.js" >
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<style>
+  :root{
+    --ink:#1b1f27;
+    --muted:#5b6472;
+    --line:#d9dee5;
+    --panel:#ffffff;
+    --bg:#eef1f6;
+    --accent:#2f5dff;
+    --accent-ink:#ffffff;
+    --error:#c62828;
+    --ok:#1e8e5a;
+    --warn:#c47f17;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:40px 16px;
+  }
+  .card{
+    background:var(--panel);
+    width:100%;
+    max-width:680px;
+    border-radius:var(--radius);
+    box-shadow:0 4px 18px rgba(20,25,40,0.08);
+    padding:32px 36px 40px;
+  }
+  h1{
+    font-size:1.5rem;
+    margin:0 0 4px;
+  }
+  .sub{
+    color:var(--muted);
+    margin:0 0 28px;
+    font-size:0.92rem;
+  }
+  fieldset{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 20px 20px;
+    margin:0 0 20px;
+  }
+  legend{
+    padding:0 8px;
+    font-weight:600;
+    font-size:0.95rem;
+  }
+  .field{
+    margin-bottom:16px;
+  }
+  .field:last-child{margin-bottom:0;}
+  label{
+    display:block;
+    font-weight:600;
+    font-size:0.88rem;
+    margin-bottom:6px;
+  }
+  .hint{
+    font-size:0.78rem;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  select{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    font-size:0.95rem;
+    background:#fff;
+    color:var(--ink);
+  }
+  input:focus,select:focus,button:focus{
+    outline:3px solid #2f5dff55;
+    outline-offset:1px;
+    border-color:var(--accent);
+  }
+  .radio-group{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .radio-group label{
+    font-weight:400;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin:0;
+  }
+  .error-msg{
+    color:var(--error);
+    font-size:0.8rem;
+    margin-top:5px;
+    min-height:1em;
+  }
+  input.invalid, select.invalid{
+    border-color:var(--error);
+    background:#fdf1f1;
+  }
+  input.valid, select.valid{
+    border-color:var(--ok);
+  }
+  .strength-wrap{
+    margin-top:8px;
+  }
+  .strength-bar{
+    height:6px;
+    border-radius:4px;
+    background:#e3e6ec;
+    overflow:hidden;
+  }
+  .strength-fill{
+    height:100%;
+    width:0%;
+    background:var(--error);
+    transition:width .2s ease, background .2s ease;
+  }
+  .strength-label{
+    font-size:0.78rem;
+    margin-top:4px;
+    color:var(--muted);
+  }
+  .terms-row{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .terms-row input{width:auto;margin-top:3px;}
+  .terms-row label{font-weight:400;font-size:0.88rem;}
+  #captchaCanvas{
+    border:1px solid var(--line);
+    border-radius:8px;
+    vertical-align:middle;
+    width:150px;
+  }
+  .captcha-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .refresh-btn{
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:6px;
+    padding:6px 10px;
+    cursor:pointer;
+    font-size:0.85rem;
+  }
+  .refresh-btn:hover{background:#f2f4f8;}
+  button.submit{
+    width:100%;
+    background:var(--accent);
+    color:var(--accent-ink);
+    border:none;
+    padding:13px;
+    border-radius:8px;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:6px;
+  }
+  button.submit:hover{background:#2249d6;}
+  button.submit:disabled{
+    background:#a9b6de;
+    cursor:not-allowed;
+  }
+  .success-banner{
+    display:none;
+    background:#e6f6ee;
+    border:1px solid #b6e3c9;
+    color:var(--ok);
+    padding:12px 14px;
+    border-radius:8px;
+    margin-bottom:20px;
+    font-size:0.9rem;
+  }
+  .req-star{color:var(--error);}
+  .visually-hidden{
+    position:absolute;
+    width:1px;height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Student Registration Form</h1>
+  <p class="sub">Fields marked <span class="req-star">*</span> are required. Errors are announced live as you type.</p>
+
+  <div class="success-banner" id="successBanner" role="status">
+    ✅ Registration successful! Your details have been validated.
+  </div>
+
+  <form id="regForm" novalidate autocomplete="off">
+
+    <fieldset>
+      <legend>Personal Details</legend>
+
+      <div class="field">
+        <label for="fullName">Full Name <span class="req-star">*</span></label>
+        <input type="text" id="fullName" name="fullName" placeholder="e.g. Riya Sharma"
+               aria-describedby="fullNameError fullNameHint" required>
+        <p class="hint" id="fullNameHint">Only letters and spaces, 3–50 characters.</p>
+        <p class="error-msg" id="fullNameError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address <span class="req-star">*</span></label>
+        <input type="email" id="email" name="email" placeholder="e.g. riya@example.com"
+               aria-describedby="emailError" required>
+        <p class="error-msg" id="emailError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="mobile">Mobile Number <span class="req-star">*</span></label>
+        <input type="tel" id="mobile" name="mobile" placeholder="10-digit mobile number"
+               aria-describedby="mobileError mobileHint" required>
+        <p class="hint" id="mobileHint">Indian mobile number, must start with 6–9.</p>
+        <p class="error-msg" id="mobileError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label id="genderLabel">Gender <span class="req-star">*</span></label>
+        <div class="radio-group" role="radiogroup" aria-labelledby="genderLabel" aria-describedby="genderError">
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+          <label><input type="radio" name="gender" value="Male"> Male</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+        <p class="error-msg" id="genderError" role="alert"></p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Academic Details</legend>
+
+      <div class="field">
+        <label for="course">Course <span class="req-star">*</span></label>
+        <select id="course" name="course" aria-describedby="courseError" required>
+          <option value="">-- Select Course --</option>
+          <option value="CE">Computer Engineering</option>
+          <option value="IT">Information Technology</option>
+          <option value="EC">Electronics &amp; Communication</option>
+          <option value="ME">Mechanical Engineering</option>
+          <option value="CIVIL">Civil Engineering</option>
+        </select>
+        <p class="error-msg" id="courseError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="year">Year <span class="req-star">*</span></label>
+        <select id="year" name="year" aria-describedby="yearError" required>
+          <option value=""></option>
+          <option value="1">1st Year</option>
+          <option value="2">2nd Year</option>
+          <option value="3">3rd Year</option>
+          <option value="4">4th Year</option>
+        </select>
+        <p class="error-msg" id="yearError" role="alert"></p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Account Security</legend>
+
+      <div class="field">
+        <label for="password">Password <span class="req-star">*</span></label>
+        <input type="password" id="password" name="password"
+               aria-describedby="passwordError passwordHint strengthLabel" required>
+        <p class="hint" id="passwordHint">Min. 8 characters, with uppercase, lowercase, number &amp; special character.</p>
+        <div class="strength-wrap">
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+          <p class="strength-label" id="strengthLabel">Strength: —</p>
+        </div>
+        <p class="error-msg" id="passwordError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm Password <span class="req-star">*</span></label>
+        <input type="password" id="confirmPassword" name="confirmPassword"
+               aria-describedby="confirmPasswordError" required>
+        <p class="error-msg" id="confirmPasswordError" role="alert"></p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Verify You're Human</legend>
+      <div class="captcha-row">
+        <canvas id="captchaCanvas" width="150" height="50" aria-hidden="true"></canvas>
+        <button type="button" class="refresh-btn" id="refreshCaptcha" aria-label="Generate a new captcha code">↻ Refresh</button>
+      </div>
+      <div class="field">
+        <label for="captchaInput">Enter the code shown above <span class="req-star">*</span></label>
+        <input type="text" id="captchaInput" name="captchaInput" autocomplete="off"
+               aria-describedby="captchaError" required>
+        <p class="error-msg" id="captchaError" role="alert"></p>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <div class="terms-row">
+        <input type="checkbox" id="terms" name="terms" aria-describedby="termsError" required>
+        <label for="terms">I agree to the <strong>Terms &amp; Conditions</strong> and <strong>Privacy Policy</strong>. <span class="req-star">*</span></label>
+      </div>
+      <p class="error-msg" id="termsError" role="alert"></p>
+    </div>
+
+    <button type="submit" class="submit" id="submitBtn">Register</button>
+  </form>
+</main>
+
+<script>
+
+(function(){
+  "use strict";
+
+  // ---------- Regex patterns ----------
+  const PATTERNS = {
+    name: /^[A-Za-z][A-Za-z\s]{2,49}$/,
+    email: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+    mobile: /^[6-9]\d{9}$/,
+    password: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#^_\-]).{8,}$/
+  };
+
+  const form = document.getElementById('regForm');
+  const successBanner = document.getElementById('successBanner');
+
+  function setError(inputEl, errorEl, message){
+    if(message){
+      errorEl.textContent = message;
+      inputEl.classList.add('invalid');
+      inputEl.classList.remove('valid');
+      inputEl.setAttribute('aria-invalid','true');
+    } else {
+      errorEl.textContent = '';
+      inputEl.classList.remove('invalid');
+      inputEl.classList.add('valid');
+      inputEl.removeAttribute('aria-invalid');
+    }
+  }
+
+  // ---------- Field validators ----------
+  function validateName(){
+    const el = document.getElementById('fullName');
+    const err = document.getElementById('fullNameError'); 
+    const ok = PATTERNS.name.test(el.value.trim());
+    setError(el, err, ok ? '' : 'Enter a valid name (letters only, 3–50 characters).');
+    return ok;
+  }
+
+  function validateEmail(){
+    const el = document.getElementById('email');
+    const err = document.getElementById('emailError');
+    const ok = PATTERNS.email.test(el.value.trim());
+    setError(el, err, ok ? '' : 'Enter a valid email address (e.g. name@example.com).');
+    return ok;
+  }
+
+  function validateMobile(){
+    const el = document.getElementById('mobile');
+    const err = document.getElementById('mobileError');
+    const ok = PATTERNS.mobile.test(el.value.trim());
+    setError(el, err, ok ? '' : 'Enter a valid 10-digit mobile number starting with 6–9.');
+    return ok;
+  }
+
+  function validateGender(){
+    const err = document.getElementById('genderError');
+    const checked = document.querySelector('input[name="gender"]:checked');
+    const ok = !!checked;
+    err.textContent = ok ? '' : 'Please select a gender.';
+    return ok;
+  }
+
+  function validateCourse(){
+    const el = document.getElementById('course');
+    const err = document.getElementById('courseError');
+    const ok = el.value !== '';
+    setError(el, err, ok ? '' : 'Please select a course.');
+    return ok;
+  }
+
+  function validateYear(){
+    const el = document.getElementById('year');
+    const err = document.getElementById('yearError');
+    const ok = el.value !== '';
+    setError(el, err, ok ? '' : 'Please select a year.');
+    return ok;
+  }
+
+  function passwordScore(pw){
+    let score = 0;
+    if(pw.length >= 8) score++;
+    if(/[a-z]/.test(pw)) score++;
+    if(/[A-Z]/.test(pw)) score++;
+    if(/\d/.test(pw)) score++;
+    if(/[@$!%*?&#^_\-]/.test(pw)) score++;
+    if(pw.length >= 12) score++;
+    return score; // 0-6
+  }
+
+  function updateStrengthMeter(){
+    const pw = document.getElementById('password').value;
+    const fill = document.getElementById('strengthFill');
+    const label = document.getElementById('strengthLabel');
+    const score = passwordScore(pw);
+    const pct = Math.min(100, (score/6)*100);
+    fill.style.width = pct + '%';
+
+    if(pw.length === 0){
+      fill.style.width = '0%';
+      label.textContent = 'Strength: —';
+      return;
+    }
+    if(score <= 2){
+      fill.style.background = 'var(--error)';
+      label.textContent = 'Strength: Weak';
+    } else if(score <= 4){
+      fill.style.background = 'var(--warn)';
+      label.textContent = 'Strength: Medium';
+    } else {
+      fill.style.background = 'var(--ok)';
+      label.textContent = 'Strength: Strong';
+    }
+  }
+
+  function validatePassword(){
+    const el = document.getElementById('password');
+    const err = document.getElementById('passwordError');
+    const ok = PATTERNS.password.test(el.value);
+    setError(el, err, ok ? '' : 'Min 8 chars with uppercase, lowercase, number & special character.');
+    updateStrengthMeter();
+    return ok;
+  }
+
+  function validateConfirmPassword(){
+    const pw = document.getElementById('password').value;
+    const el = document.getElementById('confirmPassword');
+    const err = document.getElementById('confirmPasswordError');
+    const ok = el.value.length > 0 && el.value === pw;
+    setError(el, err, ok ? '' : 'Passwords do not match.');
+    return ok;
+  }
+
+  function validateTerms(){
+    const el = document.getElementById('terms');
+    const err = document.getElementById('termsError');
+    const ok = el.checked;
+    err.textContent = ok ? '' : 'You must accept the terms to continue.';
+    return ok;
+  }
+
+  // ---------- Canvas CAPTCHA (advanced extension) ----------
+  let captchaText = '';
+  const canvas = document.getElementById('captchaCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function generateCaptcha(){
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no O/0/I/1 ambiguity
+    let text = '';
+    for(let i=0;i<6;i++){
+      text += chars.charAt(Math.floor(Math.random()*chars.length));
+    }
+    captchaText = text;
+    drawCaptcha(text);
+  }
+
+  function drawCaptcha(text){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = '#f0f3f8';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    // noise lines
+    
+    // noise dots
+    
+    
+    // text, char by char with jitter/rotation
+    const startX = 15;
+    for(let i=0;i<text.length;i++){
+      ctx.save();
+      const x = startX + i*20;
+      const y = canvas.height/2 + (Math.random()*10 - 5);
+      ctx.translate(x, y);
+      ctx.rotate((Math.random()*0.5 - 0.25));
+      ctx.font = 'bold 24px Arial';
+      ctx.fillStyle = '#1b1f27';
+      ctx.fillText(text[i], 0, 0);
+      ctx.restore();
+    }
+  }
+
+  function validateCaptcha(){
+    const el = document.getElementById('captchaInput');
+    const err = document.getElementById('captchaError');
+    const ok = el.value.trim().toUpperCase() === captchaText;
+    setError(el, err, ok ? '' : 'Captcha does not match. Try again.');
+    return ok;
+  }
+
+  document.getElementById('refreshCaptcha').addEventListener('click', function(){
+    generateCaptcha();
+    const el = document.getElementById('captchaInput');
+    el.value = '';
+    el.classList.remove('valid','invalid');
+    document.getElementById('captchaError').textContent = '';
+  });
+
+  generateCaptcha();
+
+  // ---------- Real-time validation (Intermediate extension) ----------
+  document.getElementById('fullName').addEventListener('input', validateName);
+  document.getElementById('email').addEventListener('input', validateEmail);
+  document.getElementById('mobile').addEventListener('input', validateMobile);
+  document.querySelectorAll('input[name="gender"]').forEach(r => r.addEventListener('change', validateGender));
+  document.getElementById('course').addEventListener('change', validateCourse);
+  document.getElementById('year').addEventListener('change', validateYear);
+  document.getElementById('password').addEventListener('input', function(){
+    validatePassword();
+    if(document.getElementById('confirmPassword').value) validateConfirmPassword();
+  });
+  document.getElementById('confirmPassword').addEventListener('input', validateConfirmPassword);
+  document.getElementById('terms').addEventListener('change', validateTerms);
+  document.getElementById('captchaInput').addEventListener('input', validateCaptcha);
+
+  // ---------- Submit ----------
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    successBanner.style.display = 'none';
+
+    const results = [
+      validateName(),
+      validateEmail(),
+      validateMobile(),
+      validateGender(),
+      validateCourse(),
+      validateYear(),
+      validatePassword(),
+      validateConfirmPassword(),
+      validateCaptcha(),
+      validateTerms()
+    ];
+
+    const allValid = results.every(Boolean);
+
+    if(allValid){
+      successBanner.style.display = 'block';
+      successBanner.scrollIntoView({behavior:'smooth', block:'center'});
+      // In a real system, submit data to server here.
+      console.log('Form data:', {
+        fullName: document.getElementById('fullName').value,
+        email: document.getElementById('email').value,
+        mobile: document.getElementById('mobile').value,
+        gender: document.querySelector('input[name="gender"]:checked').value,
+        course: document.getElementById('course').value,
+        year: document.getElementById('year').value,
+        // Never log real passwords in production
+      });
+      form.reset();
+      document.querySelectorAll('.valid').forEach(el => el.classList.remove('valid'));
+      updateStrengthMeter();
+      generateCaptcha();
+    } else {
+      const firstInvalid = document.querySelector('.invalid, .error-msg:not(:empty)');
+      if(firstInvalid) firstInvalid.focus ? firstInvalid.focus() : null;
+    }
+  });
+})();
+
+
+</script>
+</body>
+</html>
