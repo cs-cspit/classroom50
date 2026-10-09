@@ -7,7 +7,7 @@
       "mode": "individual",
       "autograder": "default",
       "feedback_pr": false,
-      "empty_repo": true,
+      "init_shim": true,
       "description": "wdf practical 1",
       "due": "2026-09-16T05:26:00Z",
       "due_meta": {
@@ -22,7 +22,15 @@
         "zone": "Asia/Calcutta",
         "offset": "+05:30",
         "source": "auto-detected"
-      }
+      },
+      "tests": [
+        {
+          "name": "p1",
+          "type": "python",
+          "run": "python3 autograders/autograder.py",
+          "points": 10
+        }
+      ]
     },
     {
       "slug": "p2",
