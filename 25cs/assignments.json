@@ -6,8 +6,8 @@
       "name": "practical1",
       "mode": "individual",
       "autograder": "default",
-      "feedback_pr": true,
-      "init_shim": true,
+      "feedback_pr": false,
+      "empty_repo": true,
       "description": "wdf practical 1",
       "due": "2026-09-16T05:26:00Z",
       "due_meta": {
