@@ -1,91 +1,23 @@
-import os
+import docx
 import sys
-from difflib import SequenceMatcher
 
-# Configuration
-SUBMISSION_FILE = "report.txt"
-REFERENCE_FILE = "reference_report.txt"  # Instructor's reference document
-REQUIRED_KEYWORDS = ["architecture", "latency", "scalability", "cache", "throughput"]
-MIN_WORD_COUNT = 150
-MIN_SIMILARITY = 0.75  # 75%
+# Load student file
+try:
+    doc = docx.Document("student_submission.docx")
+    full_text = "".join([para.text for para in doc.paragraphs]).lower()
+except:
+    print("Error: Could not find or open 'student_submission.docx'")
+    sys.exit(1)
 
-def similarity(a: str, b: str) -> float:
-    return SequenceMatcher(None, a, b).ratio()
+# Define your required keywords from your solution
+required_keywords = ["keyword1", "keyword2", "hypothesis"]
 
-def evaluate_document():
-    score = 0
-    feedback = []
+# Check for keywords
+missing = [word for word in required_keywords if word not in full_text]
 
-    # Check 1: Student file existence (20 Points)
-    if not os.path.exists(SUBMISSION_FILE):
-        print(f"❌ ERROR: File '{SUBMISSION_FILE}' was not found in the repository root.")
-        print("Final Score: 0/100")
-        sys.exit(1)
-
-    score += 20
-    feedback.append("✔ File submission detected (+20 pts)")
-
-    # Read student content
-    with open(SUBMISSION_FILE, "r", encoding="utf-8") as file:
-        content = file.read()
-
-    # Check 2: Word Count (20 Points)
-    words = content.split()
-    word_count = len(words)
-
-    if word_count >= MIN_WORD_COUNT:
-        score += 20
-        feedback.append(f"✔ Word count met: {word_count}/{MIN_WORD_COUNT} words (+20 pts)")
-    elif word_count >= (MIN_WORD_COUNT // 2):
-        score += 10
-        feedback.append(f"⚠️ Partial word count: {word_count}/{MIN_WORD_COUNT} words (+10 pts)")
-    else:
-        feedback.append(f"❌ Word count too low: {word_count}/{MIN_WORD_COUNT} words (+0 pts)")
-
-    # Check 3: Key Term Coverage (25 Points total, 5 pts per term)
-    content_lower = content.lower()
-    found_keywords = [kw for kw in REQUIRED_KEYWORDS if kw in content_lower]
-    keyword_score = len(found_keywords) * 5
-    score += keyword_score
-
-    feedback.append(
-        f"✔ Key terms found ({len(found_keywords)}/{len(REQUIRED_KEYWORDS)}): "
-        f"{', '.join(found_keywords) if found_keywords else 'None'} (+{keyword_score} pts)"
-    )
-
-    # Check 4: Similarity with instructor reference (35 Points)
-    if not os.path.exists(REFERENCE_FILE):
-        feedback.append(f"⚠️ Reference file '{REFERENCE_FILE}' not found (+0 pts)")
-    else:
-        with open(REFERENCE_FILE, "r", encoding="utf-8") as ref_file:
-            reference_content = ref_file.read()
-
-        ratio = similarity(content_lower, reference_content.lower())
-        sim_pct = round(ratio * 100, 2)
-
-        if ratio >= MIN_SIMILARITY:
-            score += 35
-            feedback.append(
-                f"✔ Similarity with reference: {sim_pct}% "
-                f"(>= {MIN_SIMILARITY * 100:.0f}%) (+35 pts)"
-            )
-        else:
-            feedback.append(
-                f"❌ Similarity too low: {sim_pct}% "
-                f"(< {MIN_SIMILARITY * 100:.0f}%) (+0 pts)"
-            )
-
-    # Output Results
-    print("=== AUTOGRADER RESULTS ===")
-    for log in feedback:
-        print(log)
-    print(f"\nFinal Calculated Score: {score}/100")
-
-    # Fail action if below passing threshold
-    if score < 50:
-        sys.exit(1)
-
-    sys.exit(0)
-
-if __name__ == "__main__":
-    evaluate_document()
+if missing:
+    print(f"Missing required concepts: {', '.join(missing)}")
+    sys.exit(1) # Fails the autograder
+else:
+    print("All required concepts found!")
+    sys.exit(0) # Passes the autograder
