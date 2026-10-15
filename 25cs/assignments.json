@@ -31,7 +31,7 @@
         {
           "name": "setup",
           "type": "run",
-          "run": "grep -iq \"Photosynthesis\" answers.txt && grep -iq \"Chloroplast\" answers.txt",
+          "run": "1.  \tpip install -r requirements.txt && python check_words.py",
           "points": 0,
           "timeout": 120
         }
