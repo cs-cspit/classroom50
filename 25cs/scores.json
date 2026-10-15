@@ -3,8 +3,59 @@
   "assignments": {
     "practical1": {
       "type": "individual",
-      "entries": [],
-      "collected_at": "2026-09-09T05:37:07Z",
+      "entries": [
+        {
+          "owner": "25drftece005-bit",
+          "submissions": [
+            {
+              "schema": "classroom50/result/v1",
+              "classroom": "25cs",
+              "assignment_type": "individual",
+              "owner": "25drftece005-bit",
+              "submission": "submit/2026-10-09T07-58-30Z-be3320d",
+              "commit": "https://github.com/cs-cspit/25cs-practical1-25drftece005-bit/commit/be3320d45fd7b6122d0d37f8afac62426c873f05",
+              "release": "https://github.com/cs-cspit/25cs-practical1-25drftece005-bit/releases/tag/submit%2F2026-10-09T07-58-30Z-be3320d",
+              "review": "https://github.com/cs-cspit/25cs-practical1-25drftece005-bit/compare/9e5c5692179deec3a6bdcb101e0a5de778f800ff...be3320d45fd7b6122d0d37f8afac62426c873f05",
+              "datetime": "2026-10-09T07:58:08Z",
+              "graded_at": "2026-10-09T07:58:48Z",
+              "score": 0,
+              "max-score": 0,
+              "tests": [],
+              "submitted_by": {
+                "username": "25drftece005-bit",
+                "id": 326933252
+              },
+              "late": true
+            }
+          ]
+        },
+        {
+          "owner": "Dharasolanki-cse",
+          "submissions": [
+            {
+              "schema": "classroom50/result/v1",
+              "classroom": "25cs",
+              "assignment_type": "individual",
+              "owner": "dharasolanki-cse",
+              "submission": "submit/2026-09-09T06-04-58Z-a9ff132",
+              "commit": "https://github.com/cs-cspit/25cs-practical1-dharasolanki-cse/commit/a9ff13213b41bc5b887ecdb775116c205833b31a",
+              "release": "https://github.com/cs-cspit/25cs-practical1-dharasolanki-cse/releases/tag/submit%2F2026-09-09T06-04-58Z-a9ff132",
+              "review": "https://github.com/cs-cspit/25cs-practical1-dharasolanki-cse/compare/c48e48054f617f916c3d2964828e2a9863fd7c81...a9ff13213b41bc5b887ecdb775116c205833b31a",
+              "datetime": "2026-09-09T06:04:43Z",
+              "graded_at": "2026-09-09T06:05:11Z",
+              "score": 0,
+              "max-score": 0,
+              "tests": [],
+              "submitted_by": {
+                "username": "Dharasolanki-cse",
+                "id": 140944516
+              },
+              "late": false
+            }
+          ]
+        }
+      ],
+      "collected_at": "2026-10-15T10:05:30Z",
       "detected": []
     }
   }
