@@ -23,6 +23,10 @@
         "offset": "+05:30",
         "source": "auto-detected"
       },
+      "allowed_files": [
+        ".doc",
+        ".pdf"
+      ],
       "tests": [
         {
           "name": "setup",
