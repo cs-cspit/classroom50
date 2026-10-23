@@ -1,0 +1,42 @@
+name: Standalone Autograding
+
+on: [push, pull_request]
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-json-report
+
+      - name: Execute Tests
+        run: pytest --json-report --json-report-file=report.json
+        continue-on-error: true
+
+      - name: Publish Grade Summary
+        run: |
+          python -c "
+          import json, os
+          if os.path.exists('report.json'):
+              with open('report.json') as f:
+                  data = json.load(f)
+              summary = data.get('summary', {})
+              passed = summary.get('passed', 0)
+              total = summary.get('total', 0)
+              score = (passed / total * 100) if total > 0 else 0
+              
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+                  out.write('## Autograding Results\n')
+                  out.write(f'- **Tests Passed:** {passed} / {total}\n')
+                  out.write(f'- **Final Score:** {score:.2f}%\n')
+          "
