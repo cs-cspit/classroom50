@@ -31,6 +31,14 @@
       "autograder": "default",
       "feedback_pr": false,
       "empty_repo": true
+    },
+    {
+      "slug": "cn",
+      "name": "cn",
+      "mode": "individual",
+      "autograder": "default",
+      "feedback_pr": true,
+      "init_shim": true
     }
   ]
 }
