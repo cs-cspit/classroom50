@@ -38,7 +38,14 @@
       "mode": "individual",
       "autograder": "default",
       "feedback_pr": true,
-      "init_shim": true
+      "init_shim": true,
+      "due": "2026-12-22T18:29:00Z",
+      "due_meta": {
+        "input": "2026-12-22T23:59:00",
+        "zone": "Asia/Calcutta",
+        "offset": "+05:30",
+        "source": "auto-detected"
+      }
     }
   ]
 }
