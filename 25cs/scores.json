@@ -57,6 +57,12 @@
       ],
       "collected_at": "2026-10-15T10:05:30Z",
       "detected": []
+    },
+    "cn": {
+      "type": "individual",
+      "entries": [],
+      "collected_at": "2026-12-16T10:20:08Z",
+      "detected": []
     }
   }
 }
