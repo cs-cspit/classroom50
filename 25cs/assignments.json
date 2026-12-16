@@ -38,7 +38,11 @@
       "mode": "individual",
       "autograder": "default",
       "feedback_pr": true,
-      "init_shim": true,
+      "template": {
+        "owner": "cs-cspit",
+        "repo": "test-assignment",
+        "branch": "main"
+      },
       "due": "2026-12-22T18:29:00Z",
       "due_meta": {
         "input": "2026-12-22T23:59:00",
