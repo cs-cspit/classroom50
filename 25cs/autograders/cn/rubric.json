@@ -1,0 +1,26 @@
+{
+  "min_words": 80,
+  "questions": {
+    "q1": {"title": "Distance Vector vs Link State, Count-to-Infinity", "parts": [
+      {"id": "distance_vector", "marks": 2, "min_matches": 2, "patterns": ["bellman[- –]?ford", "neighbou?r", "\\brip\\b|routing information protocol", "routing table|distance"]},
+      {"id": "link_state", "marks": 2, "min_matches": 2, "patterns": ["dijkstra|shortest path first|\\bspf\\b", "flood", "topology|map of the network", "\\bospf\\b|open shortest path first"]},
+      {"id": "comparison", "marks": 2, "min_matches": 2, "patterns": ["converge", "loop", "cpu|memory|resource|overhead|bandwidth", "simple|complex"]},
+      {"id": "count_to_infinity", "marks": 2, "min_matches": 2, "patterns": ["count[- ]to[- ]infinity", "stale|outdated|incorrect|wrong", "increas|incremen|rise|rising|grow", "loop", "infinity|unreachable|16"]},
+      {"id": "prevention", "marks": 2, "min_matches": 3, "patterns": ["split[- ]horizon", "poison[- ]reverse", "route[- ]poisoning", "triggered update", "hold[- ]?down"]}
+    ]},
+    "q2": {"title": "TCP Congestion Control", "parts": [
+      {"id": "overview", "marks": 2, "min_matches": 2, "patterns": ["congestion window|cwnd", "congestion|overload", "ssthresh|slow[- ]start threshold", "ack|acknowledg", "loss|packet loss"]},
+      {"id": "slow_start", "marks": 2, "min_matches": 2, "patterns": ["slow start", "exponential|doubl", "per rtt|each rtt|every rtt|round[- ]trip", "ssthresh|threshold", "mss|segment"]},
+      {"id": "congestion_avoidance", "marks": 2, "min_matches": 2, "patterns": ["congestion avoidance", "linear|additive", "one mss|1 mss|\\+1|by 1", "per rtt|each rtt|every rtt|round[- ]trip", "ssthresh|threshold"]},
+      {"id": "fast_retransmit", "marks": 2, "min_matches": 2, "patterns": ["fast retransmit", "three duplicate|3 duplicate|triple duplicate|3 dup|three dup", "duplicate ack|dup ?ack", "timeout|rto", "retransmit"]},
+      {"id": "fast_recovery", "marks": 2, "min_matches": 2, "patterns": ["fast recovery", "reno", "half|halv|reduce|50%|ssthresh", "not (return|go back|restart|drop)|without (return|restart)|avoid", "congestion avoidance|avoidance"]}
+    ]},
+    "q3": {"title": "Go-Back-N vs Selective Repeat, CoAP", "parts": [
+      {"id": "go_back_n", "marks": 2, "min_matches": 2, "patterns": ["go[- ]back[- ]n", "sliding window|window", "cumulative", "discard", "retransmit"]},
+      {"id": "selective_repeat", "marks": 2, "min_matches": 2, "patterns": ["selective repeat", "only (the )?(lost|damaged|missing|affected|corrupt)", "buffer", "individual", "out[- ]of[- ]order"]},
+      {"id": "comparison", "marks": 2, "min_matches": 3, "patterns": ["buffer", "complex|simple", "bandwidth|efficien", "cumulative", "out[- ]of[- ]order", "error"]},
+      {"id": "coap_definition", "marks": 2, "min_matches": 2, "patterns": ["constrained application protocol", "\\budp\\b", "lightweight|low[- ]power|constrained|limited", "iot|internet of things|sensor|actuator", "application[- ]layer"]},
+      {"id": "coap_usage", "marks": 2, "min_matches": 2, "patterns": ["smart home|home automation", "agricultur|soil|irrigation", "industrial|factory", "health|wearable|medical", "smart cit|streetlight|environmental", "iot|internet of things|sensor"]}
+    ]}
+  }
+}
