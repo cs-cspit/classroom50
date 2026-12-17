@@ -55,8 +55,23 @@
           ]
         }
       ],
-      "collected_at": "2026-10-15T10:05:30Z",
-      "detected": []
+      "collected_at": "2026-12-17T07:25:07Z",
+      "detected": [
+        {
+          "owner": "25drftece005-bit",
+          "count": 1,
+          "latest_datetime": "2026-10-09T07:58:08Z",
+          "late": true,
+          "kind": "commit"
+        },
+        {
+          "owner": "Dharasolanki-cse",
+          "count": 1,
+          "latest_datetime": "2026-09-09T06:04:43Z",
+          "late": false,
+          "kind": "commit"
+        }
+      ]
     },
     "cn": {
       "type": "individual",
