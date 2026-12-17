@@ -1,13 +1,4 @@
 {
   "schema": "classroom50/assignments/v1",
-  "assignments": [
-    {
-      "slug": "cn",
-      "name": "cn",
-      "mode": "individual",
-      "autograder": "default",
-      "feedback_pr": true,
-      "init_shim": true
-    }
-  ]
+  "assignments": []
 }
