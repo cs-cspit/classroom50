@@ -1,4 +1,11 @@
 {
   "schema": "classroom50/scores/v1",
-  "assignments": {}
+  "assignments": {
+    "cn": {
+      "type": "individual",
+      "entries": [],
+      "collected_at": "2026-12-17T09:12:46Z",
+      "detected": []
+    }
+  }
 }
