@@ -1,0 +1,137 @@
+[
+  {
+    "name": "q1_distance_vector",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q1.py::test_part[distance_vector]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q1_link_state",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q1.py::test_part[link_state]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q1_comparison",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q1.py::test_part[comparison]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q1_count_to_infinity",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q1.py::test_part[count_to_infinity]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q1_prevention",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q1.py::test_part[prevention]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q2_overview",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q2.py::test_part[overview]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q2_slow_start",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q2.py::test_part[slow_start]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q2_congestion_avoidance",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q2.py::test_part[congestion_avoidance]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q2_fast_retransmit",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q2.py::test_part[fast_retransmit]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q2_fast_recovery",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q2.py::test_part[fast_recovery]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q3_go_back_n",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q3.py::test_part[go_back_n]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q3_selective_repeat",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q3.py::test_part[selective_repeat]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q3_comparison",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q3.py::test_part[comparison]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q3_coap_definition",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q3.py::test_part[coap_definition]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  },
+  {
+    "name": "q3_coap_usage",
+    "type": "run",
+    "setup": "python3 -m pip install -q pytest",
+    "run": "ANSWERS_DIR=answers python3 -m pytest -q -p no:cacheprovider \"$CLASSROOM50_BUNDLE_DIR/tests/test_q3.py::test_part[coap_usage]\"",
+    "timeout": 60,
+    "points": 2,
+    "failure-details": "none"
+  }
+]
