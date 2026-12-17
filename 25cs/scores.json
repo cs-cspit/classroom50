@@ -82,8 +82,15 @@
     "cn1": {
       "type": "individual",
       "entries": [],
-      "collected_at": "2026-12-17T08:37:06Z",
-      "detected": []
+      "collected_at": "2026-12-17T08:43:40Z",
+      "detected": [
+        {
+          "owner": "25drftece005-bit",
+          "count": 3,
+          "latest_datetime": "2026-12-17T08:42:58Z",
+          "kind": "commit"
+        }
+      ]
     }
   }
 }
